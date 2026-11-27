@@ -1,6 +1,7 @@
-import { profile, stats } from "@/data/profile";
+import { profile } from "@/data/profile";
 import Avatar from "./Avatar";
 import Reveal from "./Reveal";
+import StatGrid from "./StatGrid";
 import { ArrowRightIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon } from "./icons";
 
 export default function Hero() {
@@ -13,8 +14,11 @@ export default function Hero() {
         <div className="text-center lg:text-left">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-raised px-3 py-1 font-mono text-xs text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Open to Full Stack / MERN roles
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
+            {profile.availability.status} · Open to Full Stack / MERN roles
           </p>
         </Reveal>
 
@@ -32,6 +36,12 @@ export default function Hero() {
         <Reveal delay={160}>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
             {profile.tagline}
+          </p>
+        </Reveal>
+
+        <Reveal delay={185}>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted/90 lg:mx-0">
+            {profile.availability.learning}
           </p>
         </Reveal>
 
@@ -93,17 +103,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={310}>
-          <dl className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-line/70 pt-8 sm:gap-6 lg:mx-0">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="block text-2xl font-semibold text-fg sm:text-3xl">{stat.value}</span>
-                  <span className="mt-1 block text-xs leading-snug text-muted sm:text-sm">{stat.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <StatGrid />
         </Reveal>
         </div>
       </div>

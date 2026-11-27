@@ -8,7 +8,7 @@ const cardClass =
 
 export default function Contact() {
   return (
-    <Section id="contact" index="06" title="Contact">
+    <Section id="contact" index="07" title="Contact">
       <Reveal>
         <p className="max-w-2xl text-base leading-relaxed text-muted">
           Open to Full Stack and MERN Stack Developer roles. The fastest way to reach me is email,

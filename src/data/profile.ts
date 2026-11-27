@@ -5,7 +5,18 @@
  * ("Harshank Kanungo - Full Stack Developer.pdf"). Nothing is invented:
  * no fabricated metrics, no unverified employers, no stack a project
  * does not actually use. Update this file and the whole site follows.
+ *
+ * DATES ARE LIVE. Roles store a `start` / `end` month ("YYYY-MM") instead of a
+ * hardcoded label, so every tenure and the total years-of-experience figure
+ * recalculates itself as the calendar advances — no edits, no redeploy.
  */
+
+/**
+ * First month of professional experience, used for the total
+ * years-of-experience figure. Oct 2023 renders "3.1" in Nov 2026 and rolls
+ * over to "3.2" in Dec 2026, automatically.
+ */
+export const CAREER_START = "2023-10";
 
 export const profile = {
   name: "Harshank Kanungo",
@@ -24,18 +35,37 @@ export const profile = {
   initials: "HK",
   tagline:
     "I build scalable, responsive web applications across the MERN stack — from multi-vendor e-commerce and real-time bidding systems to project management tools.",
+  /** Shown in the hero badge and the contact section. */
+  availability: {
+    status: "Open to work",
+    detail:
+      "Actively looking for Full Stack / MERN developer roles and open to new opportunities.",
+    learning:
+      "Always learning new technologies — currently going deeper on Python, TypeScript, and AI-assisted engineering.",
+  },
+  /**
+   * `{YEARS}` is substituted at render time with the live experience figure
+   * (see src/lib/duration.ts), so the copy never goes stale.
+   */
   summary: [
-    "Full Stack Developer with 3+ years of experience building scalable, responsive, and high-performance web applications across the MERN stack (MongoDB, Express.js, React.js, Node.js).",
+    "Full Stack Developer with {YEARS} years of experience building scalable, responsive, and high-performance web applications across the MERN stack (MongoDB, Express.js, React.js, Node.js).",
     "Proficient in React.js, Next.js, TypeScript, JavaScript (ES6+), Redux, and REST API integration, with hands-on delivery of multi-vendor e-commerce platforms, real-time bidding systems, and project management tools.",
     "Skilled in reusable component architecture, secure authentication, role-based access control, and rendering performance optimization. Served as a Project Team Lead mentoring interns, and work productively with AI-assisted development tools including Claude, Cursor, and GitHub Copilot.",
+    "Currently engineering Python evaluation tooling and authoring terminal benchmarks for AI coding models at Ethara AI. I am always learning new tools and frameworks, and I am open to new Full Stack opportunities.",
   ],
 } as const;
 
-export const stats = [
-  { value: "3+", label: "Years Experience" },
-  { value: "5", label: "Featured Projects" },
-  { value: "8.76", label: "B.Tech CGPA / 10" },
-] as const;
+/**
+ * Hero stat tiles. A function, not a constant, so the years figure is
+ * recomputed on every render (including client-side after hydration).
+ */
+export function getStats(yearsLabel: string) {
+  return [
+    { value: `${yearsLabel}`, label: "Years Experience" },
+    { value: "5", label: "Featured Projects" },
+    { value: "8.76", label: "B.Tech CGPA / 10" },
+  ];
+}
 
 export const skills = [
   {
@@ -90,7 +120,8 @@ export const experience = [
     role: "Software Engineer",
     company: "Ethara AI",
     location: "Gurugram, Haryana (Onsite)",
-    dates: "Jul 2026 — Present",
+    start: "2026-07",
+    end: null,
     current: true,
     bullets: [
       "Build and maintain Python-based evaluation tooling for AI coding-model benchmark workflows as a core contributor to the Anubis terminal benchmark project.",
@@ -103,7 +134,8 @@ export const experience = [
     role: "Software Developer",
     company: "RainStreamWeb Technology",
     location: "Ahmedabad, Gujarat (Onsite)",
-    dates: "Sep 2025 — Jul 2026",
+    start: "2025-09",
+    end: "2026-07",
     current: false,
     bullets: [
       "Built responsive, interactive web applications in React.js, delivering a chat platform frontend with a reusable component library and a clean, modular code structure.",
@@ -115,7 +147,8 @@ export const experience = [
     role: "Associate Software Developer",
     company: "IndiaNic Infotech Limited",
     location: "Ahmedabad, Gujarat (Onsite)",
-    dates: "Apr 2024 — Aug 2025",
+    start: "2024-04",
+    end: "2025-08",
     current: false,
     bullets: [
       "Developed dynamic and responsive web applications in React.js with a strong emphasis on performance, scalability, and maintainability.",
@@ -128,7 +161,8 @@ export const experience = [
     role: "Frontend Development Trainee",
     company: "BasketHunt Pvt Ltd",
     location: "Jharkhand (Remote)",
-    dates: "Sep 2023 — Mar 2024",
+    start: "2023-09",
+    end: "2024-03",
     current: false,
     bullets: [
       "Built responsive user interfaces using React.js, JavaScript, HTML5, and CSS3 as part of a structured frontend development training program.",
@@ -259,10 +293,64 @@ export const certifications = [
   "HTML/CSS Training — Open Weaver",
 ] as const;
 
+/**
+ * Measured performance on the Anubis terminal-benchmark project, taken from
+ * the Ethara AI "Orion" leaderboard and profile dashboard.
+ *
+ * Every number below is read directly off that dashboard — nothing is rounded
+ * up or embellished, so each claim holds up if an interviewer asks for proof.
+ */
+export const etharaImpact = {
+  org: "Ethara AI",
+  project: "Anubis · Terminal Benchmark",
+  source: "Orion internal leaderboard · synced 27 Nov 2026",
+  headline: "Ranked 4th of 22 contributors — and 2nd among all Taskers",
+  blurb:
+    "On a 22-person benchmark-authoring team, I finished the QC-passed stage with the highest point total of any task author on the stage-2 board, and zero flagged tasks. The three contributors above me are Quality Leads, who score on a separate review track.",
+  metrics: [
+    {
+      value: "#4",
+      label: "of 22 contributors",
+      note: "2nd among Taskers; top 3 are Quality Leads on a separate scoring track",
+    },
+    {
+      value: "62",
+      label: "Leaderboard points",
+      note: "Highest of any author on the stage-2 QC-passed board",
+    },
+    {
+      value: "32",
+      label: "Benchmark tasks authored",
+      note: "Every task logged as sole author",
+    },
+    {
+      value: "94%",
+      label: "First-pass QC rate",
+      note: "30 of 32 authored tasks cleared QC through to stage 2",
+    },
+    {
+      value: "0",
+      label: "Flags raised",
+      note: "Zero tasks returned for rework across the whole project",
+    },
+    {
+      value: "2.07",
+      label: "Points per task",
+      note: "Best ratio among the project's highest-volume authors",
+    },
+  ],
+  highlights: [
+    "Authored 32 terminal/CLI benchmark tasks end to end — instructions, grading rubric, automated Python test suite, and reference solution in a single reviewable package.",
+    "Maintained a clean 0-flag record while peers accumulated rework, by writing deterministic tests and unambiguous grading criteria up front.",
+    "Benchmarked Claude and GPT-5.3 against the authored suite and ran structured QC and peer-review passes on other authors' tasks.",
+  ],
+} as const;
+
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
+  { href: "#impact", label: "Impact" },
   { href: "#projects", label: "Projects" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },

@@ -5,7 +5,7 @@ import { ExternalLinkIcon } from "./icons";
 
 export default function Projects() {
   return (
-    <Section id="projects" index="04" title="Projects">
+    <Section id="projects" index="05" title="Projects">
       <div className="space-y-5">
         {projects.map((project, i) => (
           <Reveal key={project.name} delay={i * 50}>

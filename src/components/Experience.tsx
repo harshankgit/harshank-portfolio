@@ -1,13 +1,14 @@
 import { experience } from "@/data/profile";
 import Reveal from "./Reveal";
 import Section from "./Section";
+import Tenure from "./Tenure";
 
 export default function Experience() {
   return (
     <Section id="experience" index="03" title="Experience">
       <ol className="relative space-y-8 border-l border-line pl-6 sm:pl-8">
         {experience.map((job, i) => (
-          <li key={`${job.company}-${job.dates}`} className="relative">
+          <li key={`${job.company}-${job.start}`} className="relative">
             {/* Timeline node */}
             <span
               aria-hidden="true"
@@ -18,7 +19,7 @@ export default function Experience() {
             <Reveal delay={i * 60}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-lg font-semibold text-fg">{job.role}</h3>
-                <span className="font-mono text-xs text-muted">{job.dates}</span>
+                <Tenure start={job.start} end={job.end} />
               </div>
               <p className="mt-1 text-sm text-accent">
                 {job.company}

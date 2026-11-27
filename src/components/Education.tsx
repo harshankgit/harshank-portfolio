@@ -4,7 +4,7 @@ import Section from "./Section";
 
 export default function Education() {
   return (
-    <Section id="education" index="05" title="Education & Certifications">
+    <Section id="education" index="06" title="Education & Certifications">
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         <div>
           <h3 className="font-mono text-xs uppercase tracking-wider text-accent">Education</h3>
