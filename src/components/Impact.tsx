@@ -1,12 +1,17 @@
 import { etharaImpact } from "@/data/profile";
+import Counter from "./Counter";
+import ProofModal from "./ProofModal";
 import Reveal from "./Reveal";
 import Section from "./Section";
 import { TrophyIcon } from "./icons";
 
 /**
- * Measured performance at Ethara AI, rendered as native stat cards rather than
- * pasted dashboard screenshots — the source screens contain colleagues' names
- * and work email addresses, which do not belong on a public site.
+ * Measured performance at Ethara AI.
+ *
+ * The figures are rendered as native stat cards rather than pasted dashboard
+ * screenshots, because the source screens contain colleagues' names and work
+ * email addresses. The screenshots are still available behind the button at
+ * the bottom of the card, with everyone else's data mosaicked out.
  */
 export default function Impact() {
   return (
@@ -35,7 +40,7 @@ export default function Impact() {
                 className="rounded-md border border-line bg-ink/40 p-4"
               >
                 <dd className="text-2xl font-semibold text-accent sm:text-3xl">
-                  {metric.value}
+                  <Counter value={metric.value} />
                 </dd>
                 <dt className="mt-1 text-sm font-medium text-fg">{metric.label}</dt>
                 <p className="mt-1.5 text-xs leading-snug text-muted">{metric.note}</p>
@@ -61,6 +66,8 @@ export default function Impact() {
           <p className="mt-6 font-mono text-xs text-muted/80">
             Source: {etharaImpact.source}
           </p>
+
+          <ProofModal />
         </div>
       </Reveal>
     </Section>

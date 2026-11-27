@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { profile } from "@/data/profile";
+import { CAREER_START, profile } from "@/data/profile";
+import { PRERENDER_MONTH, elapsedMonths } from "@/lib/duration";
+import { SITE_URL } from "@/lib/site";
+import { themeBootstrapScript } from "@/lib/useTheme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,14 +16,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Canonical origin lives in one place; see src/lib/site.ts to change it.
+
 /**
- * Update this to the real domain after the first Vercel deploy.
- * It drives canonical URLs and absolute Open Graph image paths.
+ * Whole years of experience, floored, derived from CAREER_START rather than
+ * typed in — so the description cannot quietly go stale. PRERENDER_MONTH is
+ * used instead of the live clock because metadata is generated at build time
+ * and must stay deterministic.
  */
-const SITE_URL = "https://harshank-kanungo.vercel.app";
+const years = Math.floor(elapsedMonths(CAREER_START, PRERENDER_MONTH) / 12);
 
 const description =
-  "Harshank Kanungo — Full Stack Developer with 3+ years of experience building scalable web applications with the MERN stack: MongoDB, Express.js, React.js, Node.js, Next.js, TypeScript and REST APIs.";
+  `Harshank Kanungo — Full Stack Developer with ${years}+ years of experience building scalable web applications with the MERN stack: MongoDB, Express.js, React.js, Node.js, Next.js, TypeScript and REST APIs.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -106,7 +113,19 @@ const personSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      // The inline script below sets data-theme before React hydrates.
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <head>
+        <script
+          // Applies the stored or system colour theme before first paint, so
+          // there is no flash of the wrong theme. Static string, no user input.
+          dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <script

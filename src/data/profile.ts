@@ -355,3 +355,67 @@ export const navLinks = [
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ] as const;
+
+
+/**
+ * Redacted screenshots of the Ethara AI internal dashboard, shown behind a
+ * button in the Impact section rather than inline.
+ *
+ * Every colleague name and every work email address in these images has been
+ * irreversibly mosaicked, and internal task IDs and other project names are
+ * masked too. What stays legible is the platform chrome, the sync timestamp,
+ * the stage counts and Harshank's own figures — enough to verify the numbers
+ * without publishing anyone else's data.
+ */
+export const etharaProof = [
+  {
+    src: "/proof/ethara-leaderboard.png",
+    width: 898,
+    height: 882,
+    title: "Anubis project leaderboard",
+    caption:
+      "Rank 4 of 22 contributors with 62 points. The three names above are Quality Leads, who score on a separate review track — among Taskers this is 2nd place.",
+  },
+  {
+    src: "/proof/ethara-contributors.png",
+    width: 1600,
+    height: 737,
+    title: "Stage 2 — QC passed contributors",
+    caption:
+      "Of the 18 people whose work reached Stage 2, this row holds the highest point total in the list: 62 points across 30 QC-passed tasks, with no flags.",
+  },
+  {
+    src: "/proof/ethara-profile.png",
+    width: 1600,
+    height: 742,
+    title: "Contributor profile and activity log",
+    caption:
+      "32 tasks authored, 62 points, 0 flags. Each activity entry is marked 'Sole author · reached stage 2', so every point came from independently authored work.",
+  },
+] as const;
+
+/**
+ * Project artwork. The showroom entry is a real screenshot of the deployed
+ * site; the client projects are under NDA and are not public, so those cards
+ * render a generated cover from the project's own initials and stack instead
+ * of a mocked-up interface.
+ */
+export const projectMedia: Record<string, { src: string; width: number; height: number; alt: string }> = {
+  "Car Selling Showroom Management System": {
+    src: "/projects/car-showroom.png",
+    width: 2880,
+    height: 1800,
+    alt: "AutoDealer home page: 'Find Your Perfect Car' hero with live platform counters for users, showrooms and visits.",
+  },
+};
+
+/** Tech chips offered as project filters, in display order. */
+export const projectFilters = [
+  "React.js",
+  "Next.js",
+  "Node.js",
+  "Express.js",
+  "MongoDB",
+  "Redux",
+  "Python",
+] as const;

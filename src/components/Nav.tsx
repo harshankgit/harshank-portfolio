@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/data/profile";
 import { CloseIcon, DownloadIcon, MenuIcon } from "./icons";
+import CommandPalette from "./CommandPalette";
+import ScrollProgress from "./ScrollProgress";
+import ThemeToggle from "./ThemeToggle";
 
 const sectionIds = navLinks.map((l) => l.href.slice(1));
 
@@ -40,7 +43,9 @@ export default function Nav() {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors ${
-        scrolled ? "border-b border-line/70 bg-ink/85 backdrop-blur-md" : "border-b border-transparent"
+        scrolled
+          ? "border-b border-line/70 bg-ink/85 backdrop-blur-md"
+          : "border-b border-transparent"
       }`}
     >
       <nav
@@ -76,6 +81,8 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <CommandPalette />
+          <ThemeToggle />
           <a
             href={profile.resumePath}
             download
@@ -96,6 +103,8 @@ export default function Nav() {
           </button>
         </div>
       </nav>
+
+      <ScrollProgress />
 
       {/* Mobile menu */}
       {open && (

@@ -3,6 +3,7 @@
 import { CAREER_START, getStats } from "@/data/profile";
 import { PRERENDER_MONTH, elapsedMonths, formatYearsDecimal } from "@/lib/duration";
 import { useLiveValue } from "@/lib/useLiveValue";
+import Counter from "./Counter";
 
 /**
  * Hero stat tiles with a self-updating "Years Experience" figure.
@@ -26,9 +27,10 @@ export default function StatGrid() {
         <div key={stat.label}>
           <dt className="sr-only">{stat.label}</dt>
           <dd>
-            <span className="block text-2xl font-semibold text-fg sm:text-3xl">
-              {stat.value}
-            </span>
+            <Counter
+              value={stat.value}
+              className="block text-2xl font-semibold text-fg sm:text-3xl"
+            />
             <span className="mt-1 block text-xs leading-snug text-muted sm:text-sm">
               {stat.label}
             </span>
