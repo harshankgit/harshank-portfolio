@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { CAREER_START, profile } from "@/data/profile";
 import { PRERENDER_MONTH, elapsedMonths } from "@/lib/duration";
@@ -74,6 +74,23 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
+};
+
+/**
+ * Viewport meta tag — Next.js auto-sets one, but we export this explicitly so
+ * `width=device-width, initial-scale=1` is guaranteed on every route, phones
+ * can pinch-zoom for accessibility, and the browser chrome tints to our ink
+ * color on dark mode (and page bg on light mode).
+ */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f9fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
+  ],
+  colorScheme: "dark light",
 };
 
 /** Structured data so search engines read the profile as a Person entity. */

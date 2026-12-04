@@ -6,8 +6,8 @@ import { ArrowRightIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, MapPi
 
 export default function Hero() {
   return (
-    <section id="top" className="relative px-6 pt-20 pb-16 sm:pt-28 sm:pb-20">
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-[1fr_auto]">
+    <section id="top" className="relative px-4 pt-20 pb-14 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-10 sm:gap-12 lg:grid-cols-[1fr_auto]">
         <Reveal className="order-first lg:order-last">
           <Avatar />
         </Reveal>
@@ -23,7 +23,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={60}>
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight text-fg sm:text-6xl">
+          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-fg sm:text-5xl lg:text-6xl">
             {profile.name}
           </h1>
         </Reveal>

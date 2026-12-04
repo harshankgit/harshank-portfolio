@@ -65,12 +65,18 @@ html {
   scroll-behavior: smooth;
   /* keeps anchored headings clear of the sticky nav */
   scroll-padding-top: 5.5rem;
+  /* belt-and-braces: nothing in the layout should ever force a horizontal scrollbar */
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--color-ink);
   color: var(--color-fg);
   -webkit-font-smoothing: antialiased;
+  /* match <html>: prevent accidental horizontal scroll from any overflow bug */
+  overflow-x: hidden;
+  /* smoother tap handling on iOS without the 300ms delay */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Ambient glow behind the page — purely decorative. */

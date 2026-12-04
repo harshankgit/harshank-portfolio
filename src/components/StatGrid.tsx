@@ -22,14 +22,14 @@ export default function StatGrid() {
   );
 
   return (
-    <dl className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-line/70 pt-8 sm:gap-6 lg:mx-0">
+    <dl className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-2 border-t border-line/70 pt-8 sm:gap-6 lg:mx-0">
       {getStats(label).map((stat) => (
         <div key={stat.label}>
           <dt className="sr-only">{stat.label}</dt>
           <dd>
             <Counter
               value={stat.value}
-              className="block text-2xl font-semibold text-fg sm:text-3xl"
+              className="block text-xl font-semibold text-fg sm:text-3xl"
             />
             <span className="mt-1 block text-xs leading-snug text-muted sm:text-sm">
               {stat.label}

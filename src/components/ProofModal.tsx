@@ -73,7 +73,7 @@ export default function ProofModal() {
             step(-1);
           }
         }}
-        className="m-auto max-h-[92vh] w-[min(1120px,94vw)] overflow-y-auto rounded-xl border border-line bg-surface p-0 text-fg"
+        className="m-auto max-h-[94vh] w-[min(1120px,96vw)] overflow-y-auto rounded-xl border border-line bg-surface p-0 text-fg"
         style={{ boxShadow: "var(--shadow-modal)" }}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line/70 px-5 py-4">
@@ -121,14 +121,14 @@ export default function ProofModal() {
         <div className="px-5 py-4">
           <p className="text-sm leading-relaxed text-muted">{shot.caption}</p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-4">
+          <div className="mt-4 flex flex-col gap-3 border-t border-line/70 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <p className="inline-flex max-w-md items-start gap-2 text-xs leading-snug text-muted">
               <ShieldIcon className="mt-px h-4 w-4 shrink-0 text-accent" />
               Colleague names, email addresses and internal task IDs are permanently
               blurred. Only my own figures are left readable.
             </p>
 
-            <div className="ml-auto flex items-center gap-2">
+            <div className="flex items-center justify-center gap-2 sm:ml-auto">
               <button
                 type="button"
                 onClick={() => step(-1)}

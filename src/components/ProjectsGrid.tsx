@@ -63,7 +63,7 @@ export default function ProjectsGrid() {
       <div className="mt-6 space-y-5">
         {shown.map((project, i) => (
           <Reveal key={project.name} delay={i * 50}>
-            <article className="rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent-soft sm:p-6">
+            <article className="rounded-lg border border-line bg-surface p-4 transition-colors hover:border-accent-soft sm:p-5 lg:p-6">
               <ProjectCover
                 name={project.name}
                 stack={project.stack}
@@ -72,7 +72,7 @@ export default function ProjectsGrid() {
 
               <div className="mt-5 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                 <div>
-                  <h3 className="text-lg font-semibold text-fg sm:text-xl">{project.name}</h3>
+                  <h3 className="text-lg font-semibold text-fg sm:text-xl break-words">{project.name}</h3>
                   <p className="mt-0.5 text-sm text-accent">{project.subtitle}</p>
                 </div>
                 <span className="rounded border border-line bg-raised px-2 py-1 font-mono text-[0.6875rem] text-muted">
@@ -109,7 +109,7 @@ export default function ProjectsGrid() {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-auto inline-flex items-center gap-1.5 py-1 text-sm font-medium text-accent hover:underline"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-accent-soft bg-accent-soft/20 px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent-soft/40 sm:ml-auto sm:w-auto sm:border-transparent sm:bg-transparent sm:px-0 sm:py-1 sm:hover:bg-transparent sm:hover:underline"
                   >
                     Live Demo
                     <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />

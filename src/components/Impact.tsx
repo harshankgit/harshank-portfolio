@@ -17,7 +17,7 @@ export default function Impact() {
   return (
     <Section id="impact" index="04" title="Measured Impact">
       <Reveal>
-        <div className="rounded-lg border border-line bg-raised/50 p-6 sm:p-8">
+        <div className="rounded-lg border border-line bg-raised/50 p-4 sm:p-6 lg:p-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent-soft bg-accent-soft/40 px-3 py-1 font-mono text-xs text-accent">
               <TrophyIcon />
@@ -33,13 +33,13 @@ export default function Impact() {
             {etharaImpact.blurb}
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {etharaImpact.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="rounded-md border border-line bg-ink/40 p-4"
+                className="rounded-md border border-line bg-ink/40 p-3 sm:p-4"
               >
-                <dd className="text-2xl font-semibold text-accent sm:text-3xl">
+                <dd className="text-xl font-semibold text-accent sm:text-2xl lg:text-3xl">
                   <Counter value={metric.value} />
                 </dd>
                 <dt className="mt-1 text-sm font-medium text-fg">{metric.label}</dt>

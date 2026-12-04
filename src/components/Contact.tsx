@@ -5,7 +5,7 @@ import Section from "./Section";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./icons";
 
 const cardClass =
-  "flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-surface p-4 text-sm text-fg transition-colors hover:border-accent hover:text-accent";
+  "flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-surface p-3 text-sm text-fg transition-colors hover:border-accent hover:text-accent sm:p-4";
 
 export default function Contact() {
   return (

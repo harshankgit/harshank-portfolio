@@ -50,11 +50,11 @@ export default function Nav() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-6"
+        className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8"
       >
         <a
           href="#top"
-          className="inline-flex h-10 items-center font-mono text-sm font-medium tracking-tight text-fg hover:text-accent"
+          className="inline-flex h-10 shrink-0 items-center font-mono text-sm font-medium tracking-tight text-fg hover:text-accent"
         >
           harshank
           <span className="text-accent">.dev</span>
@@ -109,7 +109,7 @@ export default function Nav() {
       {/* Mobile menu */}
       {open && (
         <div id="mobile-menu" className="border-t border-line/70 bg-ink/95 backdrop-blur-md lg:hidden">
-          <ul className="mx-auto flex w-full max-w-5xl flex-col px-6 py-3">
+          <ul className="mx-auto flex w-full max-w-5xl flex-col px-4 py-3 sm:px-6 lg:px-8">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a

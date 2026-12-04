@@ -17,8 +17,8 @@ export default function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="border-t border-line/70 py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-5xl px-6">
+    <section id={id} className="border-t border-line/70 py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             <span className="font-mono text-sm font-normal text-accent">{index}</span>

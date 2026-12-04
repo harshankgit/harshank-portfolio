@@ -105,7 +105,7 @@ export default function CommandPalette() {
         onClick={(event) => {
           if (event.target === dialog.current) close();
         }}
-        className="m-0 mx-auto mt-[12vh] w-[min(640px,92vw)] overflow-hidden rounded-xl border border-line bg-surface p-0 text-fg"
+        className="m-0 mx-auto mt-[8vh] w-[min(640px,94vw)] overflow-hidden rounded-xl border border-line bg-surface p-0 text-fg sm:mt-[12vh]"
         style={{ boxShadow: "var(--shadow-modal)" }}
       >
         <div className="flex items-center gap-3 border-b border-line/70 px-4">
@@ -158,7 +158,7 @@ export default function CommandPalette() {
             id="search-results"
             role="listbox"
             aria-label="Search results"
-            className="max-h-[52vh] overflow-y-auto py-2"
+            className="max-h-[60vh] overflow-y-auto py-2 sm:max-h-[52vh]"
           >
             {results.map((entry, index) => (
               <li key={entry.id} role="option" aria-selected={index === active} data-index={index}>
