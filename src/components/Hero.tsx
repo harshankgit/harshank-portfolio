@@ -13,12 +13,16 @@ export default function Hero() {
         </Reveal>
         <div className="text-center lg:text-left">
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-raised px-3 py-1 font-mono text-xs text-muted">
-            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+          <p className="mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-line bg-raised px-3 py-1 font-mono text-[11px] leading-snug text-muted sm:rounded-full sm:text-xs lg:mx-0">
+            <span className="inline-flex items-center gap-2">
+              <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+              </span>
+              {profile.availability.status}
             </span>
-            {profile.availability.status} · Open to Full Stack / MERN roles
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span>Open to Full Stack / MERN roles</span>
           </p>
         </Reveal>
 
@@ -60,7 +64,13 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-md border border-line bg-raised px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <DownloadIcon />
-              Download Resume
+              Download PDF
+            </a>
+            <a
+              href="/resume"
+              className="inline-flex items-center gap-2 rounded-md border border-line bg-raised px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+            >
+              View Resume
             </a>
           </div>
         </Reveal>
